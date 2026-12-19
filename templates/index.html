@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Weather Dashboard</title>
+
+    <link
+      rel="icon"
+      type="image/png"
+      href="{{ url_for('static', filename='images/favicon.png') }}?v=2"
+    />
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <div class="dashboard">
+      <!-- Header -->
+      <header class="header">
+        <div class="logo">
+          <span class="logo-icon">☀</span>
+          <span>Weather</span>
+        </div>
+
+        <div class="header-label">Live Weather Dashboard</div>
+      </header>
+
+      <!-- Search -->
+      <section class="search-section">
+        <!-- Search Form -->
+
+        <form method="GET" action="/" class="search-form">
+          <span class="search-icon">⌕</span>
+
+          <input
+            type="text"
+            name="city"
+            placeholder="Search city name..."
+            autocomplete="off"
+            required
+          />
+
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      {% if error %}
+
+      <div class="error-message">{{ error }}</div>
+
+      {% endif %} {% if weather %}
+
+      <!-- Location -->
+      <div class="location">
+        <span>📍</span>
+        <h2>{{ weather.city }}, {{ weather.country }}</h2>
+      </div>
+
+      <!-- Current Weather -->
+      <section class="current-weather">
+        <div class="current-left">
+          <div class="current-main">
+            <img
+              src="https://openweathermap.org/img/wn/{{ weather.icon }}@2x.png"
+              alt="{{ weather.description }}"
+              class="weather-icon"
+            />
+
+            <div class="temperature">
+              {{ weather.temperature }}<span>°C</span>
+            </div>
+          </div>
+
+          <div class="weather-description">{{ weather.description }}</div>
+
+          <div class="feels-like">Feels like {{ weather.feels_like }}°C</div>
+        </div>
+
+        <div class="current-right">
+          <h2>Current Weather</h2>
+
+          <p>Weather conditions in {{ weather.city }}</p>
+
+          <div class="weather-info">
+            <div class="info-item">
+              <span>💧</span>
+              <div>
+                <small>Humidity</small>
+                <strong>{{ weather.humidity }}%</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span>💨</span>
+              <div>
+                <small>Wind Speed</small>
+                <strong>{{ weather.wind_speed }} km/h</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span>🌡</span>
+              <div>
+                <small>Pressure</small>
+                <strong>{{ weather.pressure }} hPa</strong>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <span>🌅</span>
+              <div>
+                <small>Sunrise</small>
+                <strong>{{ weather.sunrise | datetimeformat }}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hourly Forecast -->
+      <section class="forecast-section">
+        <div class="section-heading">
+          <h2>Hourly Forecast</h2>
+          <span>Next 24 hours</span>
+        </div>
+
+        <div class="hourly-list">
+          {% for item in forecast.hourly %}
+
+          <div class="hourly-card">
+            <p>{{ item.time }}</p>
+
+            <img
+              src="https://openweathermap.org/img/wn/{{ item.icon }}@2x.png"
+              alt="{{ item.description }}"
+            />
+
+            <h3>{{ item.temperature }}°</h3>
+
+            <small>{{ item.description }}</small>
+          </div>
+
+          {% endfor %}
+        </div>
+
+        <!-- Temperature Chart -->
+        <div class="chart-container">
+          <div class="chart-heading">Temperature Trend</div>
+
+          <div class="chart">
+            {% for item in forecast.hourly %}
+
+            <div class="chart-item">
+              <span class="chart-temperature"> {{ item.temperature }}° </span>
+
+              <div class="chart-bar"></div>
+
+              <small>{{ item.time }}</small>
+            </div>
+
+            {% endfor %}
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Day Forecast -->
+      <section class="forecast-section">
+        <div class="section-heading">
+          <h2>5-Day Forecast</h2>
+          <span>Upcoming weather</span>
+        </div>
+
+        <div class="daily-list">
+          {% for item in forecast.daily %}
+
+          <div class="daily-card">
+            <div class="day-info">
+              <strong>{{ item.day }}</strong>
+              <small>{{ item.date }}</small>
+            </div>
+
+            <img
+              src="https://openweathermap.org/img/wn/{{ item.icon }}@2x.png"
+              alt="{{ item.description }}"
+            />
+
+            <span class="day-description"> {{ item.description }} </span>
+
+            <div class="day-temperature">
+              <strong>{{ item.high }}°</strong>
+              <span>{{ item.low }}°</span>
+            </div>
+          </div>
+
+          {% endfor %}
+        </div>
+      </section>
+
+      {% endif %}
+
+      <!-- Footer -->
+
+      <footer class="footer">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <span class="footer-icon">☀</span>
+            <span>Weather Dashboard</span>
+          </div>
+
+          <p>Real-time weather updates for cities around the world.</p>
+
+          <div class="footer-divider"></div>
+
+          <div class="footer-bottom">
+            <span>© 2026 Weather Dashboard</span>
+
+            <span>
+              Data by
+              <a
+                href="https://openweathermap.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                OpenWeatherMap
+              </a>
+            </span>
+
+            <span>Built with Python & Flask</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
